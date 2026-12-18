@@ -1,0 +1,21 @@
+{
+  "name": "odvpa-phase0",
+  "private": true,
+  "version": "0.1.0",
+  "type": "module",
+  "description": "ODVPA Phase 0 kill experiment: does Florence-2-base run acceptably in-browser on WebGPU?",
+  "scripts": {
+    "dev": "vite",
+    "build": "vite build",
+    "preview": "vite preview"
+  },
+  "dependencies": {
+    "@huggingface/transformers": "^3.0.0"
+  },
+  "devDependencies": {
+    "vite": "^5.4.0"
+  },
+  "allowScripts": {
+    "esbuild@0.21.5": true
+  }
+}

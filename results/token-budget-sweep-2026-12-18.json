@@ -1,0 +1,22 @@
+{
+  "purpose": "Test whether the SWAP verdict was an artefact of an arbitrary maxNewTokens=100, or a property of the model.",
+  "hardware": "NVIDIA Ampere discrete GPU, 16 GB, 16 cores, Chrome 156, WebGPU. NOT the low-spec target machine. Treat every figure as a floor.",
+  "model": "onnx-community/Florence-2-base-ft, dtype baseline (fp16 vision encoder, q4 encoder/decoder)",
+  "task": "<OCR>",
+  "repeats": 5,
+  "medianMs": {
+    "note": "steady-state median, milliseconds, by token budget and fixture",
+    "10": { "crop-256": 742.67, "crop-512": 741.74, "viewport-720p": 762.30, "viewport-1080p": 792.71 },
+    "25": { "crop-256": 1150.47, "crop-512": 1079.32, "viewport-720p": 1051.78, "viewport-1080p": 1100.28 },
+    "100": { "crop-256": 2007.76, "crop-512": 2581.75, "viewport-720p": 2436.31, "viewport-1080p": 3393.59 }
+  },
+  "findings": {
+    "cost_model": "Approximately fixed + per-token. Fitting crop-256 across 10 and 100 tokens gives about 600 ms fixed and about 14 ms per generated token. Run-to-run variance is visible at 25 tokens.",
+    "area_is_irrelevant": "At a 10-token budget, a 32x range in input pixels (65,536 to 2,073,600) produces a 7% latency spread (742.67 to 792.71 ms). Input area does not drive cost.",
+    "floor": "About 740 ms per call on a high-end discrete GPU even at a token budget too small to be useful. Integrated graphics will be several times worse.",
+    "useful_budget_cost": "Reading a six-field form crop needs roughly 100 tokens, which costs about 2 s.",
+    "verdict": "SWAP holds. The 1 s pre-registered threshold cannot be met at any operationally useful token budget. This is a property of a sequence-to-sequence VLM, not of the parameter choice.",
+    "accuracy_cliff_independent_of_budget": "The 720p misread (Friya for Priya, 96765 for 98765) and the 1080p garbage output occur identically at 10, 25 and 100 tokens. The resolution failure is in the vision encoder, not the generation loop."
+  },
+  "implication": "Tier A should be a detector-class model with no autoregressive loop. Cropping remains justified, but on accuracy grounds rather than latency grounds."
+}

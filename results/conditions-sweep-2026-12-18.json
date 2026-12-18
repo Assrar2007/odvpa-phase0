@@ -1,0 +1,47 @@
+{
+  "purpose": "Ablation A6 (q4 vision encoder) and the WASM fallback condition, plus a valid GUI render-impact measurement taken with the browser pane visible.",
+  "hardware": "NVIDIA Ampere discrete GPU, 16 GB, 16 cores, Chrome 156, cross-origin isolated (so the WASM backend is multi-threaded). NOT the low-spec target. All figures are floors.",
+  "paneVisible": true,
+  "paneCaveat": "The pane was shown before these runs, so requestAnimationFrame was not throttled and the frame figures below are usable. They still come from a machine the user was not actively watching throughout; treat them as indicative.",
+
+  "ablationA6_q4_vision_encoder": {
+    "device": "webgpu", "maxNewTokens": 100, "repeats": 5,
+    "medianMs": {
+      "crop-256":       { "fp16_encoder": 2007.76, "q4_encoder": 3256.51, "deltaPct": 62 },
+      "crop-512":       { "fp16_encoder": 2581.75, "q4_encoder": 3654.54, "deltaPct": 42 },
+      "viewport-720p":  { "fp16_encoder": 2436.31, "q4_encoder": 3572.90, "deltaPct": 47 },
+      "viewport-1080p": { "fp16_encoder": 3393.59, "q4_encoder": 4393.22, "deltaPct": 29 }
+    },
+    "accuracy": "Also worse. At 720p the q4 encoder produced 'Frya Raghunathan', 'Prya@example.invalid' and a phone number with digits dropped (+91 96754310), against the fp16 encoder's 'Friya ... 96765 43210'.",
+    "finding": "Quantising the vision encoder to q4 is strictly worse on WebGPU: 29-62% SLOWER and less accurate. fp16 is native on GPU, so q4 buys a smaller download at the cost of dequantisation work. The documented sensitivity of Florence-2 to encoder quantisation is confirmed on accuracy, and we add that on this backend it is not even a speed trade."
+  },
+
+  "wasm_vs_webgpu": {
+    "maxNewTokens": 25,
+    "medianMs": {
+      "crop-256":       { "px": 65536,   "webgpu": 1150.47, "wasm": 9818.75, "ratio": 8.5 },
+      "crop-512":       { "px": 196608,  "webgpu": 1079.32, "wasm": 9843.23, "ratio": 9.1 },
+      "viewport-720p":  { "px": 921600,  "webgpu": 1051.78, "wasm": 9791.70, "ratio": 9.3 },
+      "viewport-1080p": { "px": 2073600, "webgpu": 1100.28, "wasm": 9982.73, "ratio": 9.1 }
+    },
+    "finding_speed": "The WASM fallback is about 9x slower than WebGPU, at roughly 10 s per call. Degradation Level 3 in Section 5.4 is not a degraded system, it is an unusable one.",
+    "finding_area": "WASM is even flatter in input area than WebGPU: 1.9% spread across a 32x pixel range. Area-insensitivity is therefore a property of the generation loop, not of the GPU backend. This strengthens Finding 1 of the pilot."
+  },
+
+  "render_impact": {
+    "note": "Main-thread requestAnimationFrame intervals, measured while inference ran in a Web Worker.",
+    "idle_baseline":    { "medianMs": 6.95, "p95Ms": 7.05,  "stalls": 0, "worstMs": 7.45 },
+    "during_webgpu":    { "medianMs": 6.95, "p95Ms": 7.45,  "stalls": 3, "worstMs": 236.08, "note": "p95 reached 20.39 ms on one fixture" },
+    "during_wasm":      { "medianMs": 6.95, "p95Ms": 7.15,  "stalls": 0, "worstMs": 20.93, "frames": "1420-1476 frames per run" },
+    "finding": "Median frame time is unchanged from idle under both backends, because inference runs in a worker. WASM caused ZERO stalls across four runs of roughly 10 s each. WebGPU caused 3-4 stalls per run with worst-case frames of 104-236 ms, most likely GPU contention with the compositor. The TOSEM figure of a 67.2% GUI render-time increase does not reproduce here; we attribute that to worker execution rather than to any merit of ours.",
+    "tradeoff": "WebGPU is 9x faster but janky. WASM is 9x slower but perfectly smooth."
+  },
+
+  "load_times_warm_cached_ms": { "webgpu_baseline": 2919.16, "webgpu_q4_encoder": 1640.31, "wasm_baseline": 1958.94 },
+
+  "stillOpen": [
+    "Peak JS heap and GPU memory: heap API unavailable in this build, no WebGPU memory query exists.",
+    "Everything re-run on the i3-1215U class target machine.",
+    "A genuinely cold load with the cache cleared."
+  ]
+}

@@ -1,0 +1,89 @@
+{
+  "runNotes": {
+    "WARNING_NOT_TARGET_HARDWARE": "Run on an NVIDIA Ampere discrete GPU, 16 GB, 16 cores. Phase 0 is specified against a low-spec target (i3-1215U class, integrated graphics). These numbers are a FLOOR: the target machine will be slower. Re-run there before anything enters the paper.",
+    "WARNING_FRAME_DATA_INVALID": "The Browser pane was hidden for part of this run. A hidden tab throttles requestAnimationFrame to about 1 Hz, which fully explains the ~1000 ms frame times under framesDuringInference. The GUI render-impact measurement from this run must be discarded. Re-run with the pane visible and foregrounded.",
+    "WARNING_MEMORY_UNAVAILABLE": "heapApiAvailable=false in this browser build, so all heap figures are null. GPU memory has no WebGPU query at all. Read both from Task Manager on the target machine.",
+    "LOAD_WAS_WARM": "cold=false. The 38356 ms load did include fetching weights over the network on this run, but the cache state was not cleared beforehand, so treat it as indicative only.",
+    "TOKEN_BUDGET": "maxNewTokens=100. The crop-256 sample output is truncated by that budget, not by model accuracy. Generation cost scales with this budget, which is the dominant term (see breakdown.generateMs).",
+    "verdict": "SWAP Tier A for a detector-class model. Steady-state 2007.76 ms on a crop exceeds the pre-registered 1 s threshold by 2x, on hardware far better than the target."
+  },
+  "schemaVersion": 1,
+  "phase": 0,
+  "ts": 1797601661450,
+  "iso": "2026-12-18T13:47:41.450Z",
+  "model": "onnx-community/Florence-2-base-ft",
+  "task": "<OCR>",
+  "repeats": 5,
+  "maxNewTokens": 100,
+  "env": {
+    "userAgent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Claude/19.28495.1 Chrome/156.0.8078.129 Safari/537.36 MSIX",
+    "platform": "Win32",
+    "hardwareConcurrency": 16,
+    "deviceMemoryGb": 16,
+    "webgpu": true,
+    "adapter": { "vendor": "nvidia", "architecture": "ampere", "device": "", "description": "" },
+    "crossOriginIsolated": true,
+    "heapApiAvailable": false
+  },
+  "conditions": [
+    {
+      "device": "webgpu",
+      "dtype": "baseline",
+      "cold": false,
+      "load": {
+        "ms": 38355.84,
+        "heapBeforeBytes": null,
+        "heapAfterBytes": null,
+        "heapDeltaBytes": null,
+        "framesDuringLoad": { "frames": 313, "medianMs": 13.86, "p95Ms": 1000.06, "worstMs": 1006.99, "stalls": 35 }
+      },
+      "baselineFrames": { "frames": 218, "medianMs": 6.94, "p95Ms": 7, "worstMs": 7.04, "stalls": 0 },
+      "fixtures": [
+        {
+          "fixture": "crop-256", "pixels": 65536, "width": 256, "height": 256,
+          "firstInferenceMs": 8724.38,
+          "steadyState": { "n": 5, "meanMs": 2047.89, "medianMs": 2007.76, "p95Ms": 2133.85, "minMs": 1978.31, "maxMs": 2133.85 },
+          "msPerMegapixel": 30635.99,
+          "breakdown": { "preprocessMs": 214.11, "generateMs": 8508.75, "postprocessMs": 1.53 },
+          "framesDuringInference": { "frames": 8, "medianMs": 1006.88, "p95Ms": 1007, "worstMs": 1007, "stalls": 8, "INVALID": "pane hidden, rAF throttled" },
+          "heapAfterBytes": null,
+          "sampleOutput": { "<OCR>": "CheckoutNamePriya Raghunathanemailpriya.r@example.inPhone+91 98765 43210Ship to14 Brigade Road, BCard4111 1111 1111 11" },
+          "outputQuality": "accurate but truncated by the 100-token budget"
+        },
+        {
+          "fixture": "crop-512", "pixels": 196608, "width": 512, "height": 384,
+          "firstInferenceMs": 2469.01,
+          "steadyState": { "n": 5, "meanMs": 2569.29, "medianMs": 2581.75, "p95Ms": 2763.62, "minMs": 2443.63, "maxMs": 2763.62 },
+          "msPerMegapixel": 13131.46,
+          "breakdown": { "preprocessMs": 72.25, "generateMs": 2395.46, "postprocessMs": 1.3 },
+          "framesDuringInference": { "frames": 2, "medianMs": 1000.01, "stalls": 2, "INVALID": "pane hidden, rAF throttled" },
+          "heapAfterBytes": null,
+          "sampleOutput": { "<OCR>": "CheckoutNamePriya RaghunathanEmail priya.r@example.invalidPhone+91 98765 43210Ship to14 Brigade Road, Bengaluru 560001Card4111 11111 11111OrderORD-2026-4471Place order" },
+          "outputQuality": "BEST. Every field read correctly, including the full card number and order id"
+        },
+        {
+          "fixture": "viewport-720p", "pixels": 921600, "width": 1280, "height": 720,
+          "firstInferenceMs": 2407.31,
+          "steadyState": { "n": 5, "meanMs": 2471.64, "medianMs": 2436.31, "p95Ms": 2732.44, "minMs": 2349.05, "maxMs": 2732.44 },
+          "msPerMegapixel": 2643.57,
+          "breakdown": { "preprocessMs": 115.69, "generateMs": 2290.18, "postprocessMs": 1.44 },
+          "framesDuringInference": { "frames": 2, "medianMs": 1006.91, "stalls": 2, "INVALID": "pane hidden, rAF throttled" },
+          "heapAfterBytes": null,
+          "sampleOutput": { "<OCR>": "CheckoutNameFriya RaghunathanEmailpriya@example.in/avldPhone+91 96765 432101ship to14 Brigade Road, Bengalun 560001Card4111 111 111 1111OrderORD-2025-4471Place order" },
+          "outputQuality": "DEGRADED. Name misread (Friya), phone digit wrong (96765 for 98765), email mangled, order year wrong (2025 for 2026)"
+        },
+        {
+          "fixture": "viewport-1080p", "pixels": 2073600, "width": 1920, "height": 1080,
+          "firstInferenceMs": 3638.66,
+          "steadyState": { "n": 5, "meanMs": 3524.15, "medianMs": 3393.59, "p95Ms": 4233.88, "minMs": 3103.53, "maxMs": 4233.88 },
+          "msPerMegapixel": 1636.57,
+          "breakdown": { "preprocessMs": 163.14, "generateMs": 3473.13, "postprocessMs": 2.39 },
+          "framesDuringInference": { "frames": 3, "medianMs": 1000.05, "stalls": 3, "INVALID": "pane hidden, rAF throttled" },
+          "heapAfterBytes": null,
+          "sampleOutput": { "<OCR>": "CheckoutNonePareParepareparyparymentsEmailPhone49-3-9-2020Slice:30Kagal-Rasas-Bargal-2800Cad41-111-111111 0-0-0:08-3:4470-3/8-4/7Pare parepryments" },
+          "outputQuality": "GARBAGE. No field recovered. A PII detector reading a full 1080p viewport through this model would miss everything"
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>ODVPA Phase 0 — in-browser Florence-2 measurement</title>
+    <style>
+      :root { color-scheme: light dark; }
+      body {
+        font: 14px/1.5 system-ui, sans-serif;
+        margin: 0; padding: 24px; max-width: 1100px;
+      }
+      h1 { font-size: 18px; margin: 0 0 4px; }
+      .sub { opacity: .7; margin: 0 0 20px; }
+      fieldset { border: 1px solid rgba(128,128,128,.4); border-radius: 8px; margin: 0 0 16px; padding: 12px 16px; }
+      legend { font-weight: 600; padding: 0 6px; }
+      label { display: inline-flex; gap: 6px; align-items: center; margin-right: 18px; }
+      .row { display: flex; flex-wrap: wrap; gap: 12px; align-items: center; margin: 6px 0; }
+      button { font: inherit; padding: 6px 14px; border-radius: 6px; cursor: pointer; }
+      button:disabled { opacity: .5; cursor: default; }
+      input[type=number] { width: 70px; font: inherit; padding: 3px 6px; }
+      select { font: inherit; padding: 3px 6px; }
+      pre, #log {
+        background: rgba(128,128,128,.12); border-radius: 8px; padding: 12px;
+        font: 12px/1.45 ui-monospace, Menlo, Consolas, monospace;
+        overflow: auto; white-space: pre-wrap; word-break: break-word;
+      }
+      #log { height: 180px; }
+      #out { max-height: 420px; }
+      #caps { max-height: 150px; }
+      .warn { color: #b45309; }
+    </style>
+  </head>
+  <body>
+    <h1>ODVPA Phase 0 — does Florence-2-base run acceptably in the browser?</h1>
+    <p class="sub">
+      Run this on the lowest-spec machine the team owns, not the best one.
+      Kill criteria are applied automatically to the result.
+    </p>
+
+    <fieldset>
+      <legend>Conditions</legend>
+      <div class="row">
+        <label><input type="checkbox" name="cond" value="webgpu/baseline" checked /> WebGPU · baseline (fp16 encoder)</label>
+        <label><input type="checkbox" name="cond" value="webgpu/q4-encoder" /> WebGPU · q4 encoder <span class="warn">(ablation A6)</span></label>
+      </div>
+      <div class="row">
+        <label><input type="checkbox" name="cond" value="wasm/baseline" /> WASM · baseline (fallback path)</label>
+      </div>
+    </fieldset>
+
+    <fieldset>
+      <legend>Parameters</legend>
+      <div class="row">
+        <label>
+          Task
+          <select id="task">
+            <option value="&lt;OCR&gt;">&lt;OCR&gt;</option>
+            <option value="&lt;OCR_WITH_REGION&gt;">&lt;OCR_WITH_REGION&gt;</option>
+            <option value="&lt;OD&gt;">&lt;OD&gt;</option>
+            <option value="&lt;CAPTION&gt;">&lt;CAPTION&gt;</option>
+          </select>
+        </label>
+        <label>Repeats <input type="number" id="repeats" value="5" min="1" max="50" /></label>
+        <label>Max new tokens <input type="number" id="tokens" value="100" min="10" max="512" /></label>
+        <label><input type="checkbox" id="cold" /> Clear cache first (cold load)</label>
+      </div>
+    </fieldset>
+
+    <div class="row">
+      <button id="run">Run</button>
+      <button id="save" disabled>Save JSON</button>
+      <span id="progress"></span>
+    </div>
+
+    <h3>Log</h3>
+    <div id="log"></div>
+
+    <h3>Capabilities</h3>
+    <pre id="caps">detecting…</pre>
+
+    <h3>Result</h3>
+    <pre id="out">Not run yet.</pre>
+
+    <script type="module" src="/src/main.js"></script>
+  </body>
+</html>

@@ -1,0 +1,6 @@
+node_modules/
+dist/
+*.local
+# results are deliberately tracked: the paper cites them
+!results/*.json
+smoke.log
