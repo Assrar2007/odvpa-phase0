@@ -104,3 +104,15 @@ and therefore exactly what Tier A exists to read.
 Paste the verdict rows into Section 7.3 of the paper draft, and record the
 hardware alongside them. Phase 0 is the first row of real data the project has,
 and the only axis on which the concurrent work is currently behind.
+
+## Synthetic privacy trial
+
+Run `npm run dev`, then open `/privacy.html` from the local Vite server (not `file://`). The page has a no-download DOM Screen Graph button that builds a synthetic DOM fixture, extracts it, sanitizes it, and checks the typed graph payload. A separate button runs `<OCR>` on the 720p synthetic canvas and checks a text-only payload. The fixture and OCR output are not sent to an agent or service; the first run may download model assets from Hugging Face.
+
+Both paths now pass through `dispatchIfAllowed()`: the raw OCR candidate is rejected and the sanitized candidate reaches only an in-memory mock transport as a frozen allowlisted snapshot. The page makes no external inference-agent call. This demonstrates the application boundary for callers that use the wrapper; it is not a browser sandbox and code can bypass it.
+
+The evaluator covers 33 hand-authored synthetic examples (18 positive, 15 negative), reports per-category precision, recall, specificity and F1, and lists case IDs for misses and false alarms without writing the text values to the report. Treat this as a development smoke test, not an independent benchmark. The page and evaluator separate the pattern-based egress gate from an offline exact-string audit against synthetic fixture values; that audit is an evaluator oracle, not part of the gate. A deterministic stale-redaction simulation is included. None of these establish general detector recall or browser enforcement.
+
+Run focused checks with `npm run test:privacy`. Regenerate the report from saved Phase 0 OCR samples with `npm run eval:privacy`; it writes `results/privacy-prototype-report.json`.
+
+See `PRIVACY_EXPERIMENT_PLAN.md` for the next evaluation needed before making research claims.

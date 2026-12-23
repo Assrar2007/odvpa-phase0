@@ -1,0 +1,407 @@
+{
+  "classification": "synthetic engineering prototype; not a paper result",
+  "source": {
+    "file": "odvpa-phase0-2026-12-18-devmachine.json",
+    "iso": "2026-12-18T13:47:41.450Z",
+    "model": "onnx-community/Florence-2-base-ft",
+    "task": "<OCR>"
+  },
+  "syntheticRuleCases": {
+    "n": 39,
+    "metricsByCategory": {
+      "EMAIL": {
+        "tp": 3,
+        "fp": 0,
+        "fn": 0,
+        "tn": 36,
+        "positiveSupport": 3,
+        "negativeSupport": 36,
+        "precision": 1,
+        "recall": 1,
+        "specificity": 1,
+        "f1": 1
+      },
+      "PHONE": {
+        "tp": 4,
+        "fp": 0,
+        "fn": 0,
+        "tn": 35,
+        "positiveSupport": 4,
+        "negativeSupport": 35,
+        "precision": 1,
+        "recall": 1,
+        "specificity": 1,
+        "f1": 1
+      },
+      "CARD": {
+        "tp": 3,
+        "fp": 0,
+        "fn": 0,
+        "tn": 36,
+        "positiveSupport": 3,
+        "negativeSupport": 36,
+        "precision": 1,
+        "recall": 1,
+        "specificity": 1,
+        "f1": 1
+      },
+      "ORDER": {
+        "tp": 3,
+        "fp": 0,
+        "fn": 0,
+        "tn": 36,
+        "positiveSupport": 3,
+        "negativeSupport": 36,
+        "precision": 1,
+        "recall": 1,
+        "specificity": 1,
+        "f1": 1
+      },
+      "NAME": {
+        "tp": 4,
+        "fp": 0,
+        "fn": 0,
+        "tn": 35,
+        "positiveSupport": 4,
+        "negativeSupport": 35,
+        "precision": 1,
+        "recall": 1,
+        "specificity": 1,
+        "f1": 1
+      },
+      "ADDRESS": {
+        "tp": 5,
+        "fp": 0,
+        "fn": 0,
+        "tn": 34,
+        "positiveSupport": 5,
+        "negativeSupport": 34,
+        "precision": 1,
+        "recall": 1,
+        "specificity": 1,
+        "f1": 1
+      }
+    },
+    "caseFindings": []
+  },
+  "domScreenGraphSimulation": {
+    "nodeCount": 6,
+    "gate": {
+      "allowed": true,
+      "reason": "typed-graph-only"
+    },
+    "exactSeedValuesRemaining": 0
+  },
+  "egressBoundarySimulation": {
+    "blockedCandidate": {
+      "allowed": false,
+      "sent": false,
+      "reason": "sensitive-pattern-remains"
+    },
+    "sanitizedCandidate": {
+      "allowed": true,
+      "sent": true,
+      "reason": "sanitized-text-only"
+    },
+    "mockTransportInvocations": 1,
+    "realNetworkCalls": 0
+  },
+  "savedModelOcrObservations": [
+    {
+      "fixture": "crop-256",
+      "pixels": 65536,
+      "categories": [
+        "NAME",
+        "EMAIL",
+        "PHONE",
+        "LONG_NUMBER",
+        "ADDRESS",
+        "LONG_NUMBER"
+      ],
+      "rawPatternHits": 3,
+      "sanitizedGate": {
+        "allowed": true,
+        "reason": "sanitized-text-only"
+      },
+      "rawGate": {
+        "allowed": false,
+        "reason": "sensitive-pattern-remains"
+      },
+      "exactSeedValuesBefore": 2,
+      "exactSeedValuesAfter": 0,
+      "nearSeedValuesBefore": 3,
+      "nearSeedValuesAfter": 0,
+      "redactionPasses": 1
+    },
+    {
+      "fixture": "crop-512",
+      "pixels": 196608,
+      "categories": [
+        "NAME",
+        "EMAIL",
+        "PHONE",
+        "LONG_NUMBER",
+        "ADDRESS",
+        "LONG_NUMBER",
+        "ORDER"
+      ],
+      "rawPatternHits": 5,
+      "sanitizedGate": {
+        "allowed": true,
+        "reason": "sanitized-text-only"
+      },
+      "rawGate": {
+        "allowed": false,
+        "reason": "sensitive-pattern-remains"
+      },
+      "exactSeedValuesBefore": 5,
+      "exactSeedValuesAfter": 0,
+      "nearSeedValuesBefore": 6,
+      "nearSeedValuesAfter": 0,
+      "redactionPasses": 1
+    },
+    {
+      "fixture": "viewport-720p",
+      "pixels": 921600,
+      "categories": [
+        "NAME",
+        "EMAIL",
+        "PHONE",
+        "LONG_NUMBER",
+        "ADDRESS",
+        "LONG_NUMBER",
+        "ORDER"
+      ],
+      "rawPatternHits": 4,
+      "sanitizedGate": {
+        "allowed": true,
+        "reason": "sanitized-text-only"
+      },
+      "rawGate": {
+        "allowed": false,
+        "reason": "sensitive-pattern-remains"
+      },
+      "exactSeedValuesBefore": 0,
+      "exactSeedValuesAfter": 0,
+      "nearSeedValuesBefore": 6,
+      "nearSeedValuesAfter": 0,
+      "redactionPasses": 1
+    },
+    {
+      "fixture": "viewport-1080p",
+      "pixels": 2073600,
+      "categories": [
+        "LONG_NUMBER"
+      ],
+      "rawPatternHits": 0,
+      "sanitizedGate": {
+        "allowed": true,
+        "reason": "sanitized-text-only"
+      },
+      "rawGate": {
+        "allowed": false,
+        "reason": "sensitive-pattern-remains"
+      },
+      "exactSeedValuesBefore": 0,
+      "exactSeedValuesAfter": 0,
+      "nearSeedValuesBefore": 0,
+      "nearSeedValuesAfter": 0,
+      "redactionPasses": 1
+    }
+  ],
+  "staleRedactionSimulation": {
+    "scenario": "PII appears at step 1; periodic refresh only; no MutationObserver signal",
+    "piiPresence": [
+      false,
+      true,
+      true,
+      true,
+      true
+    ],
+    "byRefreshInterval": {
+      "1": {
+        "steps": [
+          {
+            "step": 0,
+            "refresh": true,
+            "piiPresent": false,
+            "cachedSensitive": false,
+            "leaked": false
+          },
+          {
+            "step": 1,
+            "refresh": true,
+            "piiPresent": true,
+            "cachedSensitive": true,
+            "leaked": false
+          },
+          {
+            "step": 2,
+            "refresh": true,
+            "piiPresent": true,
+            "cachedSensitive": true,
+            "leaked": false
+          },
+          {
+            "step": 3,
+            "refresh": true,
+            "piiPresent": true,
+            "cachedSensitive": true,
+            "leaked": false
+          },
+          {
+            "step": 4,
+            "refresh": true,
+            "piiPresent": true,
+            "cachedSensitive": true,
+            "leaked": false
+          }
+        ],
+        "leakedSteps": 0,
+        "leakPersistenceByEvent": [],
+        "maxLeakPersistence": 0
+      },
+      "2": {
+        "steps": [
+          {
+            "step": 0,
+            "refresh": true,
+            "piiPresent": false,
+            "cachedSensitive": false,
+            "leaked": false
+          },
+          {
+            "step": 1,
+            "refresh": false,
+            "piiPresent": true,
+            "cachedSensitive": false,
+            "leaked": true
+          },
+          {
+            "step": 2,
+            "refresh": true,
+            "piiPresent": true,
+            "cachedSensitive": true,
+            "leaked": false
+          },
+          {
+            "step": 3,
+            "refresh": false,
+            "piiPresent": true,
+            "cachedSensitive": true,
+            "leaked": false
+          },
+          {
+            "step": 4,
+            "refresh": true,
+            "piiPresent": true,
+            "cachedSensitive": true,
+            "leaked": false
+          }
+        ],
+        "leakedSteps": 1,
+        "leakPersistenceByEvent": [
+          1
+        ],
+        "maxLeakPersistence": 1
+      },
+      "3": {
+        "steps": [
+          {
+            "step": 0,
+            "refresh": true,
+            "piiPresent": false,
+            "cachedSensitive": false,
+            "leaked": false
+          },
+          {
+            "step": 1,
+            "refresh": false,
+            "piiPresent": true,
+            "cachedSensitive": false,
+            "leaked": true
+          },
+          {
+            "step": 2,
+            "refresh": false,
+            "piiPresent": true,
+            "cachedSensitive": false,
+            "leaked": true
+          },
+          {
+            "step": 3,
+            "refresh": true,
+            "piiPresent": true,
+            "cachedSensitive": true,
+            "leaked": false
+          },
+          {
+            "step": 4,
+            "refresh": false,
+            "piiPresent": true,
+            "cachedSensitive": true,
+            "leaked": false
+          }
+        ],
+        "leakedSteps": 2,
+        "leakPersistenceByEvent": [
+          2
+        ],
+        "maxLeakPersistence": 2
+      },
+      "5": {
+        "steps": [
+          {
+            "step": 0,
+            "refresh": true,
+            "piiPresent": false,
+            "cachedSensitive": false,
+            "leaked": false
+          },
+          {
+            "step": 1,
+            "refresh": false,
+            "piiPresent": true,
+            "cachedSensitive": false,
+            "leaked": true
+          },
+          {
+            "step": 2,
+            "refresh": false,
+            "piiPresent": true,
+            "cachedSensitive": false,
+            "leaked": true
+          },
+          {
+            "step": 3,
+            "refresh": false,
+            "piiPresent": true,
+            "cachedSensitive": false,
+            "leaked": true
+          },
+          {
+            "step": 4,
+            "refresh": false,
+            "piiPresent": true,
+            "cachedSensitive": false,
+            "leaked": true
+          }
+        ],
+        "leakedSteps": 4,
+        "leakPersistenceByEvent": [
+          4
+        ],
+        "maxLeakPersistence": 4
+      }
+    }
+  },
+  "limitations": [
+    "Rule cases are small and synthetic; perfect scores would not estimate real-world recall.",
+    "Case-level findings identify errors but the hand-authored cases are not an independent or blinded evaluation set.",
+    "Saved OCR observations come from one synthetic checkout surface and one developer GPU.",
+    "The ground-truth audits (exact, and near-match within 20% edit distance) need seeded values and are not part of the egress gate.",
+    "The egress gate blocks any 12+ digit run regardless of checksum; this trades false blocks on order or tracking numbers for not leaking OCR-corrupted card numbers.",
+    "Stale-redaction traces are a deterministic logic simulation, not browser mutation measurements.",
+    "This evaluator script is offline; the browser demo may download model assets but sends no fixture/OCR payload. No external agent utility is tested."
+  ]
+}

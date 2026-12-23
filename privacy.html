@@ -1,0 +1,22 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>ODVPA synthetic privacy trial</title>
+  <style>
+    body{font:15px/1.5 system-ui,sans-serif;max-width:900px;margin:32px auto;padding:0 18px}
+    button{font:inherit;padding:8px 14px;margin:4px}pre{white-space:pre-wrap;word-break:break-word;background:#f3f4f6;padding:14px;border-radius:8px}
+    .note{color:#8a4b08}fieldset{margin:16px 0;padding:12px;border:1px solid #aaa}label{display:inline-block;min-width:150px;margin:4px}input{min-width:260px;padding:4px}
+  </style>
+</head>
+<body>
+  <h1>ODVPA synthetic privacy trial</h1>
+  <p>Test the DOM-to-Screen-Graph path without loading a model, or run OCR on the synthetic 720p canvas fixture. A local mock transport demonstrates the gate; no fixture or OCR payload is sent to an agent or service.</p>
+  <p class="note">The OCR button may download Florence-2 model files from Hugging Face. Rules and seeded values are an engineering prototype, not a validated detector. A passing check does not prove that a page is safe.</p>
+  <fieldset><legend>Synthetic DOM fixture</legend><div id="dom-fixture"></div></fieldset>
+  <button id="run-dom">Test DOM Screen Graph</button>
+  <button id="run-ocr">Run OCR privacy trial</button>
+  <pre id="out">Ready.</pre>
+  <script type="module" src="/src/privacy.js"></script>
+</body>
+</html>
