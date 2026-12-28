@@ -116,3 +116,34 @@ The evaluator covers 33 hand-authored synthetic examples (18 positive, 15 negati
 Run focused checks with `npm run test:privacy`. Regenerate the report from saved Phase 0 OCR samples with `npm run eval:privacy`; it writes `results/privacy-prototype-report.json`.
 
 See `PRIVACY_EXPERIMENT_PLAN.md` for the next evaluation needed before making research claims.
+
+## Stale redaction (paper Section 7.7)
+
+`stale.html` measures how long an incremental perception layer keeps a wrong
+safety judgement after the page changes. The page under test
+(`stale-page.html`) has one region per mutation class: text, form fields, a
+CSS-generated label, an open shadow root, a cross-origin frame
+(`xframe.html`, served from the other loopback host name), a canvas, a video
+fed by a canvas stream, and content below the fold. Eleven classes (M1 to M10
+plus M4b, a form value set by script) run under nine change-detection policies,
+three repetitions each, 297 runs.
+
+Run it: `npx vite --host 127.0.0.1 --port 5199`, then open
+`http://127.0.0.1:5199/stale.html?auto`. Each finished run is written to
+`results/stale-redaction-progress.json` through a dev-only endpoint, so an
+interrupted sweep resumes. Run it in a browser window that stays visible, or
+headless with background throttling disabled; a hidden embedded browser
+throttles timers and stalls the sweep.
+
+Then:
+
+```
+node scripts/stale-finalize.mjs "<browser and version>" results/stale-redaction-<date>.json
+node scripts/stale-tables.mjs results/stale-redaction-<date>.json
+npm run test:stale
+```
+
+Canvas, video and the cross-origin frame use a ground-truth oracle instead of
+Tier A, so leak persistence measures change detection alone. Vision cost is
+counted in calls; the paper converts it to time with the pilot's measured
+per-call latency and labels that as an estimate.

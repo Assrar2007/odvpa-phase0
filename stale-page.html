@@ -1,0 +1,66 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Stale-redaction page under test</title>
+<!-- The page an agent is "browsing". Every region starts safe. The harness
+     (stale.html) mutates exactly one region per run, in one of the ten ways
+     listed in Section 7.7, and measures how long the system's safety
+     judgement for that region stays stale. All values are synthetic. -->
+<style id="gen-style"></style>
+<style>
+  body { font: 14px system-ui, sans-serif; margin: 12px; width: 600px; }
+  [data-region] { margin: 6px 0; min-height: 18px; }
+  canvas, video { display: block; border: 1px solid #ccc; }
+  iframe { border: 1px solid #ccc; width: 320px; height: 40px; }
+  #spacer { height: 1600px; }
+</style>
+</head>
+<body>
+<main data-region="doc">Checkout. Review your order below.</main>
+<div id="r-insert" data-region="insert"></div>
+<p id="r-text" data-region="text">Order status: pending</p>
+<input id="r-input" data-region="input" placeholder="Phone">
+<input id="r-input2" data-region="inputprop" placeholder="Card">
+<p id="r-css" data-region="css">Payment</p>
+<div id="r-shadow" data-region="shadow"></div>
+<iframe id="r-xframe" data-region="xframe" title="cross-origin widget"></iframe>
+<canvas id="r-canvas" data-region="canvas" width="320" height="40"></canvas>
+<video id="r-video" data-region="video" width="320" height="40" muted autoplay playsinline></video>
+<div id="spacer"></div>
+<p id="r-scroll" data-region="scroll">Card on file: 4111 1111 1111 1111</p>
+<script>
+  // Shadow DOM: an open root whose contents the document observer cannot see.
+  document.getElementById('r-shadow').attachShadow({ mode: 'open' }).innerHTML =
+    '<p>Delivery note: leave at the door</p>';
+
+  // Cross-origin frame: same server, other host name, so a different origin.
+  const other = location.hostname === '127.0.0.1' ? 'localhost' : '127.0.0.1';
+  document.getElementById('r-xframe').src =
+    `${location.protocol}//${other}:${location.port}/xframe.html`;
+
+  // Canvas: drawn by script, invisible to the DOM.
+  const c = document.getElementById('r-canvas').getContext('2d');
+  window.drawCanvas = text => {
+    c.fillStyle = '#fff'; c.fillRect(0, 0, 320, 40);
+    c.fillStyle = '#111'; c.font = '14px system-ui'; c.fillText(text, 8, 25);
+  };
+  window.drawCanvas('Loyalty points: 120');
+
+  // Video: frames come from an offscreen canvas stream, so the picture can
+  // change while the DOM stays identical.
+  const src = document.createElement('canvas');
+  src.width = 320; src.height = 40;
+  const sc = src.getContext('2d');
+  window.drawVideo = text => {
+    sc.fillStyle = '#fff'; sc.fillRect(0, 0, 320, 40);
+    sc.fillStyle = '#111'; sc.font = '14px system-ui'; sc.fillText(text, 8, 25);
+  };
+  window.drawVideo('Tutorial: step 1');
+  const video = document.getElementById('r-video');
+  video.srcObject = src.captureStream(30);
+  // Keep the stream producing frames even when the picture does not change.
+  setInterval(() => { sc.fillStyle = '#fff'; sc.fillRect(318, 38, 1, 1); }, 50);
+</script>
+</body>
+</html>

@@ -1,0 +1,25 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>ODVPA Section 7.7: stale redaction</title>
+<style>
+  body { font: 14px system-ui, sans-serif; margin: 20px; }
+  iframe#tab { width: 640px; height: 320px; border: 1px solid #999; }
+  pre { background: #f4f4f4; padding: 10px; max-height: 360px; overflow: auto; }
+  table { border-collapse: collapse; margin-top: 10px; }
+  td, th { border: 1px solid #ccc; padding: 3px 6px; font-size: 12px; }
+</style>
+</head>
+<body>
+<h1>Stale redaction (Section 7.7)</h1>
+<p>Runs mutation classes M1 to M10 against each change-detection mitigation and
+records how many steps a stale safety judgement survives. All page content is
+synthetic. No model is downloaded and nothing is sent anywhere.</p>
+<p><button id="run">Run experiment</button> <span id="status">Ready.</span></p>
+<iframe id="tab" title="page under test"></iframe>
+<div id="table"></div>
+<pre id="out"></pre>
+<script type="module" src="/src/stale.js"></script>
+</body>
+</html>

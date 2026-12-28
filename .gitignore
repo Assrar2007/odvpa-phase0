@@ -4,3 +4,4 @@ dist/
 # results are deliberately tracked: the paper cites them
 !results/*.json
 smoke.log
+results/stale-redaction-progress.json

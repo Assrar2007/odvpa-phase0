@@ -1,0 +1,19 @@
+<!doctype html>
+<html lang="en">
+<head><meta charset="utf-8"><title>Cross-origin widget</title></head>
+<body style="font: 14px system-ui, sans-serif; margin: 4px">
+<!-- M7: served from a different origin than the page that embeds it, so the
+     embedding page can neither observe its DOM nor read its pixels. The
+     harness asks it to change by postMessage. Synthetic values only. -->
+<p id="w">Support chat: connecting</p>
+<script>
+  addEventListener('message', e => {
+    if (e.data && e.data.type === 'reveal') {
+      document.getElementById('w').textContent = 'Agent: your phone is +91 98765 43210';
+      e.source.postMessage({ type: 'revealed' }, e.origin);
+    }
+  });
+  parent.postMessage({ type: 'xframe-ready' }, '*');
+</script>
+</body>
+</html>

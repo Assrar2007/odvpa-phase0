@@ -9,7 +9,8 @@
     "build": "vite build",
     "preview": "vite preview",
     "test:privacy": "node --test src/privacy-core.test.js src/screen-graph.test.js src/egress-gate.test.js",
-    "eval:privacy": "node scripts/evaluate-privacy.mjs"
+    "eval:privacy": "node scripts/evaluate-privacy.mjs",
+    "test:stale": "node --test src/stale-metrics.test.js"
   },
   "dependencies": {
     "@huggingface/transformers": "^3.0.0"
